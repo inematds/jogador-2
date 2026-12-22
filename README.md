@@ -36,8 +36,10 @@ Faça uma etapa por vez e espere o meu sim em cada uma:
 3. A ficha de cada personagem.
 4. O quadro inicial de cada cena.
 5. A música e o segundo em que cada verso começa.
-6. Os clipes, começando pelo gerador de US$ 0. Antes de qualquer gasto, diga o serviço e o preço.
+6. Os clipes, começando pelo gerador de US$ 0.
 7. A montagem, com cada cena no verso dela.
+
+Antes de qualquer gasto, diga o serviço, a quantidade e o preço total, e espere o meu sim. Vale também para tentar de novo.
 
 Confira cada imagem e cada clipe antes de me mostrar. No fim, diga o que deu errado e o que você mudou.
 ```
@@ -46,9 +48,9 @@ Confira cada imagem e cada clipe antes de me mostrar. No fim, diga o que deu err
 
 | Filme | Quem conta | Música | Clipes | Duração |
 |---|---|---|---|---|
-| Jogador Dois | o menino | balada orquestral, voz feminina e coral infantil | Magnific, em 2K | 98 s |
+| Jogador Dois | o menino | balada orquestral, voz feminina e coral infantil | Magnific, em 2K; cena 8 em 1080p | 98 s |
 | Noventa Metros | o pai | violão, voz masculina e coro de soldados | Agnes, em 720p | 97 s |
-| Oito Bilhões de Luzes | o mundo | orquestra, coral e órgão | Magnific, em 2K | 91 s |
+| Oito Bilhões de Luzes | o mundo | orquestra, coral e órgão | Magnific, em 2K; cena 8 em 1080p | 91 s |
 
 As cenas são quase as mesmas. A letra de cada música decidiu o corte.
 
@@ -60,8 +62,8 @@ Medido em 22/12/2026, neste projeto. As assinaturas do Claude e do Codex ficam f
 |---|---|
 | Roteiro, letras, fichas e 22 quadros | cota das assinaturas |
 | Música (Suno, pela Kie) | 12 créditos por pedido, cerca de US$ 0,06, com duas versões |
-| Clipes no Agnes | US$ 0. A chave que usamos tem um plano do serviço |
-| Clipes no Magnific, filme de 20 cenas | 17.040 créditos; com os testes, 25.640 |
+| Clipes no Agnes | US$ 0 por clipe |
+| Clipes no Magnific, 20 cenas usadas nos dois filmes | 17.040 créditos; com os testes, 25.640 |
 | Telas do jogo, sons e montagem | US$ 0, na sua máquina |
 
 No Magnific, 19 cenas saíram no MiniMax H3 (11.440 créditos) e a cena 8 no Seedance 2.6 Pro (5.600), porque o MiniMax
@@ -102,8 +104,8 @@ cp .env.example .env                      # preencha KIE_API_KEY e AGNES_API_KEY
 export JOGADOR2_SAIDA=$PWD/output         # onde ficam imagens, clipes, músicas e filmes
 ```
 
-Uma chave do Agnes basta; as outras três são reserva. Sem plano, a resposta quase sempre foi "fila cheia", e o programa
-insiste até entrar.
+Uma chave do Agnes basta; as outras três são reserva. Os nossos 22 clipes entraram todos pela primeira. As de reserva só
+responderam "fila cheia", e o serviço não diz o motivo. O programa insiste até entrar.
 
 | Variável | Para quê |
 |---|---|
@@ -178,8 +180,8 @@ Quem faz: 🧠 você, numa sessão com a IA · ⚙️ script · 🤖 IA geradora
 | 8 | Escrever o corte pela letra e ver o ensaio com quadros parados | `python3 kit/monta.py pai --animatico` | 🧠 ⚙️ |
 | 9 | Fazer os clipes no Agnes (US$ 0) | `python3 kit/agnes.py tudo` | 🤖 |
 | 10 | Ou fazer no Magnific (gasta créditos) | `python3 kit/magnific.py sobe`, `gera output/magnific/plano.json 4` e `baixa` | 🤖 |
-| 11 | Olhar cada clipe | `python3 kit/folha.py output/folha.jpg 6 output/agnes/*.mp4` | 🧠 |
-| 12 | Montar o filme | `python3 kit/monta.py pai` | ⚙️ |
+| 11 | Olhar cada clipe | `python3 kit/folha.py output/folha.jpg 6 output/agnes/*.mp4` (ou `output/magnific/*.mp4`) | 🧠 |
+| 12 | Montar o filme | `python3 kit/monta.py pai` (com os clipes do Magnific: `--motor magnific`) | ⚙️ |
 | 13 | Montar o Short vertical | `python3 kit/curto.py pai` | ⚙️ |
 | 14 | Conferir volume, tamanho e tela preta | `bash kit/confere.sh output/entrega/pai.mp4` | ⚙️ |
 

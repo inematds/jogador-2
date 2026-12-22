@@ -23,11 +23,15 @@ sua história ──> roteiro em cenas ──> três estilos ──> fichas ─�
 |---|---|---|
 | Codex CLI, com login da assinatura | fichas e quadros | cota da assinatura |
 | Claude Code ou o próprio Codex | dirigir a construção | cota da assinatura |
-| Chave do Agnes | clipes em 720p | US$ 0. Usamos uma chave com plano; sem plano, quase sempre deu "fila cheia" |
+| Chave do Agnes | clipes em 720p | US$ 0 por clipe. Uma chave basta |
 | ou créditos no Magnific, com o Claude Code | clipes em até 2K | 110 créditos por segundo no MiniMax H3 |
 | Chave da Kie | música no Suno | cerca de US$ 0,06 por pedido, com duas versões |
 | Transcritor com tempo por palavra | segundo de cada verso | na sua máquina |
 | Python 3.12 e ffmpeg 6.1 | telas, sons e montagem | US$ 0 |
+
+Palavras que aparecem aqui: **terminal** é a janela onde se digitam os comandos; **CLI** é o programa que roda nela;
+**chave** é a senha que liga um programa a um serviço; **MCP** é o conector que liga o Claude Code a um serviço;
+**ensaio** (`--animatico`) é o filme com quadros parados; **LUFS** é a medida de volume.
 
 Testado em Linux, em 22/12/2026. Os passos marcados com ✅ rodaram num clone limpo, com ambiente Python novo. Os outros
 gastam cota ou crédito: rodaram na produção do filme, e não foram repetidos para este manual.
@@ -170,7 +174,8 @@ PY
 
 ```bash
 python3 kit/imagem.py lote output/quadros/estilo/lote.json 3
-mkdir -p output/quadros/ficha && cp output/quadros/estilo/A.png output/quadros/ficha/menino-quarto.png
+ESTILO=A        # a letra do estilo que você escolheu
+mkdir -p output/quadros/ficha && cp output/quadros/estilo/$ESTILO.png output/quadros/ficha/menino-quarto.png
 ```
 
 O estilo escolhido vira a referência de tudo o que vem depois. No nosso filme, ele também é o quadro da cena 2.
@@ -208,7 +213,14 @@ A nossa primeira estrela vermelha lembrava um símbolo político e foi trocada.
 
 ### Passo 7. Desenhar o quadro inicial de cada cena (🤖 desenha, 🧠 confere)
 
-A lista sai das cenas: ✅
+Primeiro, copie as cenas que usam uma imagem que já existe (`"quadro": null` em `cenas.json`):
+
+```bash
+cp output/quadros/ficha/campo.png output/quadros/S01.png
+cp output/quadros/ficha/menino-quarto.png output/quadros/S02.png
+```
+
+A lista sai das cenas. Só entra a cena cujas referências já existem: ✅
 
 ```bash
 python3 - <<'PY'
@@ -217,27 +229,26 @@ from pathlib import Path
 Q = Path(os.environ["JOGADOR2_SAIDA"]) / "quadros"; Q.mkdir(parents=True, exist_ok=True)
 L = [{"saida": f"{Q}/{c['id']}.png", "prompt": c["quadro"], "refs": [f"{Q}/ficha/{r}.png" for r in c["refs"]]}
      for c in json.load(open("roteiro/cenas.json")) if c["quadro"]]
-(Q / "lote.json").write_text(json.dumps(L, ensure_ascii=False, indent=1)); print(len(L), "quadros a desenhar")
+pronta = [x for x in L if all(Path(r).exists() for r in x["refs"])]
+(Q / "lote.json").write_text(json.dumps(pronta, ensure_ascii=False, indent=1))
+print(len(pronta), "quadros a desenhar,", len(L) - len(pronta), "esperando referência")
 PY
 ```
 
-Conferência: `20 quadros a desenhar`, no nosso filme. As cenas com `"quadro": null` usam uma imagem que já existe. Copie
-essas antes e rode a lista:
-
 ```bash
-cp output/quadros/ficha/campo.png output/quadros/S01.png
-cp output/quadros/ficha/menino-quarto.png output/quadros/S02.png
 python3 kit/imagem.py lote output/quadros/lote.json 5
 ```
 
-O programa pula o que já existe. Para refazer uma cena, apague o PNG dela e rode de novo. A cena 7 usa como referência
-um quadro pronto, o da cena 6: ele dá o estilo e não leva o rosto do menino para o meio dos figurantes. Por isso, depois
-da primeira rodada, copie e rode outra vez:
+Conferência: `19 quadros a desenhar, 1 esperando referência`, no nosso filme. Quem espera é a cena 7: a referência dela é
+o quadro da cena 6, que dá o estilo sem levar o rosto do menino para o meio dos figurantes. Copie esse quadro e rode de
+novo os dois blocos acima:
 
 ```bash
 cp output/quadros/S06.png output/quadros/ficha/vovo.png
-python3 kit/imagem.py lote output/quadros/lote.json 5
 ```
+
+Agora sai `20 quadros a desenhar, 0 esperando referência`, e só a cena 7 é desenhada: o programa pula o que já existe.
+Para refazer uma cena, apague o PNG dela e rode de novo.
 
 Olhe quadro por quadro antes de seguir. Erro visto aqui custa uma imagem; visto depois, custa imagem, clipe e montagem.
 
@@ -264,12 +275,16 @@ esse nome no campo `musica` do corte, por exemplo `pai/pai-2.mp3`.
 
 ### Passo 9. Medir o segundo de cada verso (⚙️)
 
-Use um transcritor que grave `words.json`, uma lista de `{"word", "start", "end"}`. Com o
-[inemavox](https://github.com/inematds/inemavox), na pasta dele:
+Use um transcritor que grave `words.json`, uma lista de `{"word", "start", "end"}`. Usamos o
+[inemavox](https://github.com/inematds/inemavox), que é outro projeto, com ambiente Python próprio (pasta `venv`, a partir do
+`requirements.txt` dele). Peça à sua IA para instalar e testar: essa instalação não foi repetida para este manual, e qualquer
+transcritor que dê o tempo por palavra serve. Com ele pronto, abra um segundo terminal na pasta do inemavox. Troque `/caminho` pela pasta onde o `jogador-2` está:
 
 ```bash
-python transcrever_v1.py --in /caminho/jogador-2/output/musica/pai/pai-2.mp3 --outdir /caminho/jogador-2/output/musica/pai/versos --src pt --whisper-model large-v3 --words
+venv/bin/python transcrever_v1.py --in /caminho/jogador-2/output/musica/pai/pai-2.mp3 --outdir /caminho/jogador-2/output/musica/pai/versos --src pt --whisper-model large-v3 --words
 ```
+
+De volta ao terminal do `jogador-2`:
 
 ```bash
 python3 kit/letra.py output/musica/pai/versos/words.json
@@ -351,13 +366,20 @@ python3 kit/magnific.py gera output/magnific/plano.json 4  # GASTA CRÉDITOS, um
 python3 kit/magnific.py baixa                              # espera e baixa
 ```
 
+Se uma cena falhar, o programa diz o motivo e não pede de novo sozinho. O comando abaixo reenvia as que falharam **e também
+as do plano que ainda não foram pedidas**. Ele gasta créditos: deixe no plano só as cenas que você quer pagar.
+
+```bash
+python3 kit/magnific.py gera output/magnific/plano.json --de-novo
+```
+
 Teste antes a cena mais difícil, em mais de um modelo. No nosso abraço, o modelo mais barato (660 créditos) saiu melhor
 que o mais caro (5.600).
 
 ### Passo 13. Olhar os clipes (🧠)
 
 ```bash
-python3 kit/folha.py output/folha.jpg 6 output/agnes/*.mp4
+python3 kit/folha.py output/folha.jpg 6 output/agnes/*.mp4        # ou output/magnific/*.mp4
 ```
 
 Conferência: uma linha por clipe, com seis quadros. Procure rosto que muda, dedo a mais, roupa que troca de tecido e
@@ -371,7 +393,18 @@ python3 kit/curto.py pai
 bash kit/confere.sh output/entrega/pai.mp4 output/entrega/short-pai.mp4
 ```
 
-O campo `motor` do corte diz de que pasta vêm os clipes. Para trocar sem editar: `python3 kit/monta.py pai --motor magnific`.
+O campo `motor` diz de que pasta vêm os clipes: `agnes` ou `magnific`. No filme, troque sem editar com
+`python3 kit/monta.py pai --motor magnific`. No Short, troque o campo `motor` em `roteiro/curto-pai.json`.
+
+Se faltar um clipe, `monta.py` para e diz qual, como em `faltam clipes em …: S09`. Gere o clipe, ou use `--animatico` para
+ver o filme com os quadros parados.
+
+O Short tem corte próprio, em `roteiro/curto-<filme>.json`: `mus_de` é o segundo em que a música começa, `letra` são os
+versos na tela, `foco` é o ponto da cena que fica no centro e `txt` são os textos por cima. Pedido para a IA que dirige:
+
+```text
+Leia roteiro/curto-pai.json, roteiro/corte-pai.json e o tempo dos versos. Escreva o Short vertical da minha história, com 45 a 55 segundos. Diga qual trecho da música entra e por quê. Para cada cena: duração, ponto da imagem que fica no centro e o texto por cima, se houver. Os versos aparecem na tela no segundo em que são cantados. Tire todos os textos do filme original. Se a minha história não tem o jogo, não use a cena S16 nem as telas U: o programa escreve nelas os textos do jogo.
+```
 
 Conferência: `rc 0`, volume perto de −14 LUFS, 1920×1080 no filme e 1080×1920 no Short.
 
@@ -403,9 +436,10 @@ que foi pedido fica em `output/agnes/<cena>.task`.
 | Texto errado dentro da imagem | IA de imagem erra letra | proíba texto no pedido e escreva por `kit/telas.py` |
 | Um número da tela parece outra letra | a fonte engana | olhe no tamanho do filme; troque a fonte em `kit/telas.py` |
 | "não encontrado" num clipe pago | o número do pedido se perdeu | a resposta crua está em `output/magnific/cru/`, com o número de cada geração |
-| "fila cheia" no Agnes | chave sem plano ou cota do dia | deixe rodando; o programa espera e tenta de novo |
+| "fila cheia" no Agnes | limite do serviço, que não diz o motivo | deixe rodando; o programa espera e tenta de novo |
 | `falta a chave …` | `.env` vazio ou fora da raiz | preencha o `.env` ou aponte outro com `JOGADOR2_ENV` |
-| Uma cena falha sempre no mesmo modelo | não descobrimos a causa; foi a nossa cena 8 | faça só essa cena em outro modelo, com outro `slug` no plano |
+| Uma cena falha sempre no mesmo modelo | não descobrimos a causa; foi a nossa cena 8 | troque o `slug` dela no plano e rode `gera` com `--de-novo` |
+| `faltam clipes em …` na montagem | o corte usa uma cena que ainda não tem clipe | gere o clipe, ou use `--animatico` |
 | `clipe sem quadro` na montagem | `de` passa do fim do clipe | diminua `de` no corte |
 
 O registro de falhas do projeto está em [FALHAS.md](FALHAS.md).
@@ -413,6 +447,7 @@ O registro de falhas do projeto está em [FALHAS.md](FALHAS.md).
 ## 7. Próximos passos
 
 - **Outra história:** refaça do passo 4 em diante. As telas do jogo são opcionais: sem elas, tire os itens `U` do corte.
+  Troque também os textos que a função `sobre`, em `kit/telas.py`, escreve por cima das cenas `S01`, `S15`, `S16` e `S17`.
 - **Outra língua:** troque a letra em `musicas.json` e os textos em `kit/telas.py`. As imagens não têm texto e servem.
 - **Outro gerador de vídeo:** crie `kit/<gerador>.py` que leia `cenas.json` e grave `output/<gerador>/<cena>.mp4`. A
   montagem aceita com `--motor <gerador>`.
