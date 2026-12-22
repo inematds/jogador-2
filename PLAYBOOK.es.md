@@ -180,7 +180,7 @@ mkdir -p output/quadros/ficha && cp output/quadros/estilo/$ESTILO.png output/qua
 
 El estilo elegido sirve de referencia para todo lo que sigue. En nuestra película, también es el cuadro de la escena 2.
 
-Verifica que aparezca una línea por imagen con el formato `A.png ok 70s`. En nuestro caso, cada imagen tardó unos 70 segundos.
+Verifica que aparezca una línea por imagen con el formato `A.png ok 70s`. En nuestro caso, cada imagen tardó unos 75 segundos.
 
 ### Paso 6. Hacer la ficha de cada personaje (🤖 dibuja, 🧠 revisa)
 

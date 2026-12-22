@@ -179,7 +179,7 @@ mkdir -p output/quadros/ficha && cp output/quadros/estilo/$ESTILO.png output/qua
 
 The chosen style becomes the reference for everything that follows. In our film, the chosen image also serves as the frame for scene 2.
 
-Check for one line per image in the format `A.png ok 70s`. In our case, each image took about 70 seconds.
+Check for one line per image in the format `A.png ok 70s`. In our case, each image took about 75 seconds.
 
 ### Step 6. Create a character sheet for each character (🤖 draws, 🧠 checks)
 

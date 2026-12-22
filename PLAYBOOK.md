@@ -180,7 +180,7 @@ mkdir -p output/quadros/ficha && cp output/quadros/estilo/$ESTILO.png output/qua
 
 O estilo escolhido vira a referência de tudo o que vem depois. No nosso filme, ele também é o quadro da cena 2.
 
-Conferência: uma linha por imagem, no formato `A.png ok 70s`. No nosso caso, foram cerca de 70 segundos por imagem.
+Conferência: uma linha por imagem, no formato `A.png ok 70s`. No nosso caso, foram cerca de 75 segundos por imagem.
 
 ### Passo 6. Fazer a ficha de cada personagem (🤖 desenha, 🧠 confere)
 
