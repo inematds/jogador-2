@@ -1,0 +1,439 @@
+{
+ "data": "2026-12-22",
+ "cenas_comparadas": [
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08",
+  "S09",
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16",
+  "S17",
+  "S18",
+  "S19",
+  "S20"
+ ],
+ "mediana": {
+  "agnes": {
+   "nitidez": 294.9,
+   "movimento": 0.56,
+   "psnr_quadro1": 29.8
+  },
+  "magnific": {
+   "nitidez": 570.35,
+   "movimento": 0.65,
+   "psnr_quadro1": 31.9
+  }
+ },
+ "clipes": [
+  {
+   "motor": "agnes",
+   "cena": "S01",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 432.1,
+   "movimento": 0.19,
+   "psnr_quadro1": 29.0
+  },
+  {
+   "motor": "magnific",
+   "cena": "S01",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 718.8,
+   "movimento": 0.19,
+   "psnr_quadro1": 31.4
+  },
+  {
+   "motor": "agnes",
+   "cena": "S02",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 136.0,
+   "movimento": 0.31,
+   "psnr_quadro1": 32.5
+  },
+  {
+   "motor": "magnific",
+   "cena": "S02",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 287.2,
+   "movimento": 0.35,
+   "psnr_quadro1": 33.8
+  },
+  {
+   "motor": "agnes",
+   "cena": "S03",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 232.2,
+   "movimento": 1.04,
+   "psnr_quadro1": 30.1
+  },
+  {
+   "motor": "magnific",
+   "cena": "S03",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 355.1,
+   "movimento": 0.81,
+   "psnr_quadro1": 32.1
+  },
+  {
+   "motor": "agnes",
+   "cena": "S04",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 10.12,
+   "nitidez": 67.2,
+   "movimento": 2.22,
+   "psnr_quadro1": 32.8
+  },
+  {
+   "motor": "magnific",
+   "cena": "S04",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 10.12,
+   "nitidez": 118.8,
+   "movimento": 2.15,
+   "psnr_quadro1": 35.3
+  },
+  {
+   "motor": "agnes",
+   "cena": "S05",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 456.8,
+   "movimento": 0.34,
+   "psnr_quadro1": 30.9
+  },
+  {
+   "motor": "magnific",
+   "cena": "S05",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 904.6,
+   "movimento": 0.53,
+   "psnr_quadro1": 34.5
+  },
+  {
+   "motor": "agnes",
+   "cena": "S06",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 376.6,
+   "movimento": 0.4,
+   "psnr_quadro1": 29.8
+  },
+  {
+   "motor": "magnific",
+   "cena": "S06",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 624.5,
+   "movimento": 0.49,
+   "psnr_quadro1": 31.7
+  },
+  {
+   "motor": "agnes",
+   "cena": "S07",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 288.9,
+   "movimento": 0.64,
+   "psnr_quadro1": 29.8
+  },
+  {
+   "motor": "magnific",
+   "cena": "S07",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 679.6,
+   "movimento": 0.84,
+   "psnr_quadro1": 32.4
+  },
+  {
+   "motor": "agnes",
+   "cena": "S08",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 6.58,
+   "nitidez": 460.9,
+   "movimento": 0.48,
+   "psnr_quadro1": 27.7
+  },
+  {
+   "motor": "magnific",
+   "cena": "S08",
+   "largura": 1920,
+   "altura": 1080,
+   "segundos": 5.04,
+   "nitidez": 293.3,
+   "movimento": 0.52,
+   "psnr_quadro1": 35.1
+  },
+  {
+   "motor": "agnes",
+   "cena": "S09",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 114.0,
+   "movimento": 0.47,
+   "psnr_quadro1": 33.2
+  },
+  {
+   "motor": "magnific",
+   "cena": "S09",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 196.9,
+   "movimento": 0.26,
+   "psnr_quadro1": 36.4
+  },
+  {
+   "motor": "agnes",
+   "cena": "S10",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 164.1,
+   "movimento": 0.55,
+   "psnr_quadro1": 30.8
+  },
+  {
+   "motor": "magnific",
+   "cena": "S10",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 320.8,
+   "movimento": 0.59,
+   "psnr_quadro1": 31.2
+  },
+  {
+   "motor": "agnes",
+   "cena": "S11",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 204.5,
+   "movimento": 0.57,
+   "psnr_quadro1": 30.3
+  },
+  {
+   "motor": "magnific",
+   "cena": "S11",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 405.6,
+   "movimento": 0.78,
+   "psnr_quadro1": 32.8
+  },
+  {
+   "motor": "agnes",
+   "cena": "S12",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 461.1,
+   "movimento": 0.31,
+   "psnr_quadro1": 29.8
+  },
+  {
+   "motor": "magnific",
+   "cena": "S12",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 860.3,
+   "movimento": 0.35,
+   "psnr_quadro1": 32.6
+  },
+  {
+   "motor": "agnes",
+   "cena": "S13",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 296.0,
+   "movimento": 1.2,
+   "psnr_quadro1": 28.4
+  },
+  {
+   "motor": "magnific",
+   "cena": "S13",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 505.7,
+   "movimento": 1.5,
+   "psnr_quadro1": 31.5
+  },
+  {
+   "motor": "agnes",
+   "cena": "S14",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 653.7,
+   "movimento": 0.82,
+   "psnr_quadro1": 27.3
+  },
+  {
+   "motor": "magnific",
+   "cena": "S14",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 1257.1,
+   "movimento": 0.8,
+   "psnr_quadro1": 30.9
+  },
+  {
+   "motor": "agnes",
+   "cena": "S15",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 6.58,
+   "nitidez": 842.5,
+   "movimento": 0.76,
+   "psnr_quadro1": 26.9
+  },
+  {
+   "motor": "magnific",
+   "cena": "S15",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 6.58,
+   "nitidez": 1453.5,
+   "movimento": 0.68,
+   "psnr_quadro1": 29.4
+  },
+  {
+   "motor": "agnes",
+   "cena": "S16",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 869.3,
+   "movimento": 0.31,
+   "psnr_quadro1": 29.7
+  },
+  {
+   "motor": "magnific",
+   "cena": "S16",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 1688.0,
+   "movimento": 0.35,
+   "psnr_quadro1": 31.5
+  },
+  {
+   "motor": "agnes",
+   "cena": "S17",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 5.17,
+   "nitidez": 266.4,
+   "movimento": 0.35,
+   "psnr_quadro1": 30.1
+  },
+  {
+   "motor": "magnific",
+   "cena": "S17",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 6.58,
+   "nitidez": 530.8,
+   "movimento": 0.88,
+   "psnr_quadro1": 31.5
+  },
+  {
+   "motor": "agnes",
+   "cena": "S18",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 4.46,
+   "nitidez": 226.9,
+   "movimento": 1.55,
+   "psnr_quadro1": 30.1
+  },
+  {
+   "motor": "magnific",
+   "cena": "S18",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 5.17,
+   "nitidez": 307.5,
+   "movimento": 1.29,
+   "psnr_quadro1": 34.2
+  },
+  {
+   "motor": "agnes",
+   "cena": "S19",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 6.58,
+   "nitidez": 293.8,
+   "movimento": 2.79,
+   "psnr_quadro1": 26.5
+  },
+  {
+   "motor": "magnific",
+   "cena": "S19",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 6.58,
+   "nitidez": 609.9,
+   "movimento": 3.24,
+   "psnr_quadro1": 29.2
+  },
+  {
+   "motor": "agnes",
+   "cena": "S20",
+   "largura": 1280,
+   "altura": 720,
+   "segundos": 6.58,
+   "nitidez": 476.3,
+   "movimento": 0.56,
+   "psnr_quadro1": 27.5
+  },
+  {
+   "motor": "magnific",
+   "cena": "S20",
+   "largura": 2560,
+   "altura": 1440,
+   "segundos": 6.58,
+   "nitidez": 777.2,
+   "movimento": 0.61,
+   "psnr_quadro1": 29.9
+  }
+ ]
+}

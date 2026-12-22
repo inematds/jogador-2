@@ -1,0 +1,9 @@
+output/
+*.mp4
+!guia/assets/*.mp4
+__pycache__/
+.env
+*.log
+longrun/
+handoffs/
+roteiro/publicacao.py

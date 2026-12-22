@@ -1,0 +1,33 @@
+{
+ "modelo": "V6_1",
+ "duracao_s": 98,
+ "musicas": [
+  {
+   "id": "menino",
+   "titulo": "Jogador Dois",
+   "voz": "f",
+   "olhar": "o menino",
+   "estilo": "Cinematic orchestral Christmas ballad in Brazilian Portuguese, 72 BPM, D major. Opens with a tiny music box playing an 8-bit lullaby motif alone in silence, then felt piano and one solo cello. Intimate close-mic young female voice, pure, fragile, breathy, no vibrato. Pre-chorus: strings swell, soft timpani, sleigh bells far away. Chorus: full symphony orchestra, French horns, soaring violins, children's choir in harmony, huge emotional lift like the final scene of an animated feature film. Then everything stops: only music box, felt piano and the voice almost whispering the last line. Warm, tearful, hopeful, wide dynamic range, film score mix",
+   "negativo": "electronic dance beat, trap, autotune, rock guitar, spoken word, English lyrics, sertanejo",
+   "letra": "[Intro: music box alone]\n\n[Verse, whispered, felt piano]\nGuardei o teu lugar\nDo meu lado, no chão\nFiz um céu de uma estrela só\nPra caber na tua mão\n\n[Pre-Chorus, strings rising]\nE se a noite não deixar\nO teu sinal chegar\nEu convido o mundo inteiro\nAté alguém te achar\n\n[Chorus, full orchestra and children's choir]\nJoga comigo\nNinguém vence sozinho\nAcende a tua luz\nQue eu acho o caminho\n\nJoga comigo\nDo outro lado tem alguém\nCom o mesmo medo\nE a mesma luz também\n\n[Outro, music box and voice only, very slow]\nGuardei o teu lugar\nJoga comigo\n\n[End]"
+  },
+  {
+   "id": "pai",
+   "titulo": "Noventa Metros",
+   "voz": "m",
+   "olhar": "o pai",
+   "estilo": "Intimate folk-orchestral Christmas ballad in Brazilian Portuguese, 76 BPM, G major. Fingerpicked nylon guitar and distant wind, warm weathered male voice, close, tired and tender, like a father singing low so he does not wake anyone. Pre-chorus adds cello and a glowing pad, a small 8-bit bell motif answers the guitar. Chorus opens wide: strings, brushed drums, upright bass, low male choir of soldiers humming and singing in unison, deeply moving, restrained power. Outro: guitar alone, the voice cracks slightly on the last line. Organic, human, cinematic, live-room sound, big dynamic contrast",
+   "negativo": "electronic beat, trap, autotune, distorted guitar, sertanejo universitario, English lyrics, spoken word",
+   "letra": "[Intro: nylon guitar and wind]\n\n[Verse, low and close]\nTem neve no meu rosto\nE um medo que não passa\nLevo a estrela que você costurou\nPor dentro da couraça\n\n[Pre-Chorus, cello rising]\nAí o teu jogo acendeu\nNo meio do escuro\nE disse que o mais perto de mim\nEstá depois do muro\n\n[Chorus, strings and choir of soldiers]\nSão noventa metros\nEntre a guerra e o irmão\nSão noventa metros\nCom uma luz na mão\nSe ele der um passo\nEu dou o outro também\nNinguém vence sozinho\nNinguém, ninguém\n\n[Outro, guitar alone, very soft]\nFilho, eu tô chegando\nGuarda o meu lugar\n\n[End]"
+  },
+  {
+   "id": "mundo",
+   "titulo": "Oito Bilhões de Luzes",
+   "voz": "f",
+   "olhar": "o mundo",
+   "estilo": "Epic hybrid cinematic Christmas anthem in Brazilian Portuguese, 80 BPM, C minor resolving to E flat major. Starts almost empty: one 8-bit synth note like a blinking light, deep sub pulse like a countdown clock, lone alto female voice, soulful and restrained. Pre-chorus: ticking strings ostinato, taiko heartbeats, voices joining one by one. Chorus: massive mixed choir and children's choir, full orchestra, pipe organ, big drums, bells ringing, goosebumps, blockbuster trailer finale but tender. Sudden silence, then only piano, the 8-bit note and the alto voice, very close, for the last two lines. Modern film score, huge dynamics",
+   "negativo": "EDM drop, trap hi-hats, autotune, rock guitar solo, English lyrics, spoken word, comedy",
+   "letra": "[Intro: single 8-bit note blinking, deep pulse]\n\n[Verse, alone]\nUma luz é quase nada\nNuma noite desse tamanho\nMas quem vê uma luz acesa\nJá não é mais um estranho\n\n[Pre-Chorus, voices joining]\nAcende, acende\nQue alguém te vê\nAcende, acende\nTem alguém como você\n\n[Chorus, massive choir and orchestra]\nSomos oito bilhões de luzes\nEsperando alguém chamar\nBaixa a arma, levanta os olhos\nÉ Natal em todo lugar\n\nSomos oito bilhões de luzes\nE a guerra não vai começar\nPorque um menino pequeno\nChamou o mundo pra jogar\n\n[Outro, piano and one voice, almost silence]\nUma luz é quase nada\nDuas já são um lar\n\n[End]"
+  }
+ ]
+}
