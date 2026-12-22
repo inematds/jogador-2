@@ -7,3 +7,4 @@ __pycache__/
 longrun/
 handoffs/
 roteiro/publicacao.py
+.venv/
