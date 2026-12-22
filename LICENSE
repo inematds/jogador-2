@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 INEMA (inematds)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------
+
+Scope / Alcance
+
+This license covers the source code only: the files in kit/ and the Python
+files in roteiro/. The film "Jogador 2", its script, lyrics, music, images and
+video clips (including everything in guia/assets/) belong to INEMA.CLUB and are
+not covered by the MIT License. The Jersey 10 font in kit/fontes/ is licensed
+under the SIL Open Font License 1.1 (see kit/fontes/OFL-Jersey10.txt).
+
+Esta licença cobre só o código: os arquivos de kit/ e os arquivos Python de
+roteiro/. O filme "Jogador 2", o roteiro, as letras, as músicas, as imagens e
+os clipes (inclusive tudo o que está em guia/assets/) são do INEMA.CLUB e não
+entram na licença MIT. A fonte Jersey 10, em kit/fontes/, usa a SIL Open Font
+License 1.1 (veja kit/fontes/OFL-Jersey10.txt).
