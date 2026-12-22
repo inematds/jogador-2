@@ -83,7 +83,8 @@ claude mcp add --transport http magnific https://mcp.magnific.com
 claude                   # dentro dele, digite /mcp e faça o login do magnific
 ```
 
-Conferência: `python3 kit/musica.py saldo` → o número de créditos da Kie. Consultar o saldo não gasta.
+Conferência: `python3 kit/musica.py saldo` → o número de créditos da Kie. Para o Magnific, `python3 kit/magnific.py saldo`
+→ o número de créditos de lá. Consultar o saldo não gasta crédito. O login do Magnific não foi repetido para este manual.
 
 ### Passo 3. Ensaiar a montagem sem gastar nada (⚙️) ✅
 
@@ -151,10 +152,20 @@ B: STYLE: still from an original handcrafted stop-motion film. Puppet with wool-
 C: STYLE: still from an original painterly 3D animated film. Three-dimensional volumes with visible hand-painted brush strokes on skin, cloth and light, graphic shapes, expressive edges, illustrated-book richness.
 ```
 
-O formato da lista, em `output/quadros/estilo/lote.json`:
+Este trecho grava a lista de pedidos. Troque o texto de `cena` e complete os três estilos: ✅
 
-```json
-[{"saida": "output/quadros/estilo/A.png", "prompt": "STYLE: … (a cena inteira, em inglês)", "refs": []}]
+```bash
+python3 - <<'PY'
+import json, os
+from pathlib import Path
+E = Path(os.environ["JOGADOR2_SAIDA"]).resolve() / "quadros/estilo"; E.mkdir(parents=True, exist_ok=True)
+cena = "A 9-year-old boy … sits on the floor of his small dark bedroom at night …"      # a cena inteira, em inglês
+estilos = {"A": "STYLE: still from an original theatrical 3D animated feature film. …",
+           "B": "STYLE: still from an original handcrafted stop-motion film. …",
+           "C": "STYLE: still from an original painterly 3D animated film. …"}
+L = [{"saida": f"{E}/{n}.png", "prompt": f"{e}\n\n{cena}", "refs": []} for n, e in estilos.items()]
+(E / "lote.json").write_text(json.dumps(L, ensure_ascii=False, indent=1)); print(len(L), "estilos a desenhar")
+PY
 ```
 
 ```bash
@@ -176,11 +187,19 @@ STYLE: exactly the same rendering style as the attached frame: original theatric
 CHARACTER SHEET of the boy from the attached frame, on a plain neutral mid-grey studio background with soft even light. Three views side by side, same scale: full body front standing, full body three-quarter back view, and a large close-up of the face looking at camera with a small hopeful smile. Same curly dark-brown hair, light-brown skin, big brown eyes, red wool sweater with one small white star, oversized olive-green military field jacket with rolled sleeves, dark trousers, grey wool socks.
 ```
 
-Use a mesma lista do passo 5, com `"refs": ["output/quadros/ficha/menino-quarto.png"]` e a saída em
-`output/quadros/ficha/<nome>.png`. O nome é o que aparece em `refs`, nas cenas. O cenário que se repete também ganha
-ficha; o nosso é `campo`.
+O nome da ficha é o que aparece em `refs`, nas cenas. O cenário que se repete também ganha ficha; o nosso é `campo`. O
+caminho da referência tem de ser completo, porque o Codex abre na pasta da imagem: ✅
 
 ```bash
+python3 - <<'PY'
+import json, os
+from pathlib import Path
+F = Path(os.environ["JOGADOR2_SAIDA"]).resolve() / "quadros/ficha"; F.mkdir(parents=True, exist_ok=True)
+fichas = {"menino": "STYLE: … CHARACTER SHEET of the boy …", "pai": "STYLE: … CHARACTER SHEET of the boy's FATHER …",
+          "outro": "STYLE: … CHARACTER SHEET of THE OTHER SOLDIER …", "campo": "STYLE: … WIDE ESTABLISHING LANDSCAPE …"}
+L = [{"saida": f"{F}/{n}.png", "prompt": p, "refs": [f"{F}/menino-quarto.png"]} for n, p in fichas.items()]
+(F / "lote.json").write_text(json.dumps(L, ensure_ascii=False, indent=1)); print(len(L), "fichas a desenhar")
+PY
 python3 kit/imagem.py lote output/quadros/ficha/lote.json 4
 ```
 
