@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Clipes no Magnific pelo MCP, sem script de API: cada passo é um `claude -p` que só pode usar o MCP do Magnific.
-uso: magnific.py sobe [S01 ...] | gera <plano.json> [paralelo] | baixa | saldo
+uso: magnific.py sobe [S01 ...] | gera <plano.json> [paralelo] [--de-novo] | baixa | saldo
 plano.json = [{"id":"S19","slug":"bytedance-seedance-pro-2.6","res":"1080p","seg":5,"nome":"S19"}]
-Regra: UMA geração paga por chamada, resposta crua gravada antes de ler; o que já tem id não é gerado de novo."""
+Regra: UMA geração paga por chamada, resposta crua gravada antes de ler; o que já tem id não é gerado de novo.
+Cena que falhou é avisada e só volta a ser pedida com --de-novo."""
 import fcntl, io, json, os, re, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -63,9 +64,12 @@ def fecha(pares):
     for i, nome in re.findall(r'identifier: ([\w-]+)\s+name: jogador2-(S\d\d)', t): poe(IDS, nome, i)   # casa pelo nome, nunca pela ordem
     print("ids:", len(le(IDS)), "" if ids else R[-1][2][:900])
 
-def gera(x):
-    nome = x.get("nome", x["id"]); reg = P / "geracoes.json"
-    if nome in le(reg) or (P / f"{nome}.mp4").exists(): return nome, "ja gerado"
+
+def gera(x, de_novo=False):
+    nome = x.get("nome", x["id"]); reg = P / "geracoes.json"; antes = le(reg).get(nome)
+    if (P / f"{nome}.mp4").exists(): return nome, "ja gerado"
+    if antes and not antes.get("falhou"): return nome, "ja enviado: rode magnific.py baixa"
+    if antes and not de_novo: return nome, "FALHOU antes e nao foi pedido de novo: " + " ".join(antes["falhou"].split())[:160] + " | para tentar outra vez, acrescente --de-novo"
     c = next(c for c in roteiro("cenas.json") if c["id"] == x["id"])
     arg = {"slug": x["slug"], "prompt": x.get("prompt") or c["movimento"], "duration": x["seg"], "resolution": x["res"], "aspectRatio": "16:9", "withSoundEffects": False,
            "keyframes": {"start": {"type": "image", "url": le(IDS)[x["id"]]}}}
@@ -81,7 +85,7 @@ def baixa(teto=2400):
     t0 = time.time()
     while True:
         falta = {n: g["criacao"] for n, g in le(P / "geracoes.json").items() if not (P / f"{n}.mp4").exists() and not g.get("falhou")}
-        if not falta or time.time() - t0 > teto: return print("pendentes:", list(falta))
+        if not falta or time.time() - t0 > teto: return print("pendentes:", list(falta), "| falharam:", [n for n, g in le(P / "geracoes.json").items() if g.get("falhou") and not (P / f"{n}.mp4").exists()])
         R = pede("estado", "Load and call mcp__magnific__creations_get exactly once with " + json.dumps({"creationIdentifiers": list(falta.values())[:50]}) + " Then answer only: ok")
         t = "".join(r[2] for r in R)
         for n, i in falta.items():
@@ -95,11 +99,11 @@ def baixa(teto=2400):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
+    a = [v for v in sys.argv[1:] if v != "--de-novo"]
     if a[0] == "sobe": sobe(a[1:] or [c["id"] for c in roteiro("cenas.json")])
     elif a[0] == "gera":
         with ThreadPoolExecutor(int(a[2]) if len(a) > 2 else 4) as ex:
-            for r in ex.map(gera, json.loads(Path(a[1]).read_text())): print(*r, flush=True)
+            for r in ex.map(lambda x: gera(x, "--de-novo" in sys.argv), json.loads(Path(a[1]).read_text())): print(*r, flush=True)
     elif a[0] == "baixa": baixa()
     elif a[0] == "saldo":
         m = re.search(r'available"?\s*[:=]\s*(\d+)', "".join(r[2] for r in pede("saldo", "Load and call mcp__magnific__account_balance once. Answer only: ok"))); print(m and m[1])

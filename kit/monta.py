@@ -53,7 +53,7 @@ def fonte(it, motor, anim, extra, n0):
         for k in range(n): yield telas.tela(i, k / QPS, it["dur"], n0 + k, **({"parte": it["parte"]} if "parte" in it else {}))
         return
     clipe = SAIDA / motor / f"{it.get('clipe', i)}.mp4"
-    fr = quadros_foto(SAIDA / "quadros" / f"{i}.png", n, it["dur"]) if anim or not clipe.exists() else quadros_clipe(clipe, it.get("de", 0), it.get("vel", 1), n)
+    fr = quadros_foto(SAIDA / "quadros" / f"{i}.png", n, it["dur"]) if anim else quadros_clipe(clipe, it.get("de", 0), it.get("vel", 1), n)
     for k, q in enumerate(fr): yield np.clip(telas.sobre(grade(q, n0 + k), i, k / QPS, it["dur"]), 0, 1)
 
 
@@ -61,6 +61,9 @@ def monta(filme, saida, anim=False, trecho=None, motor=None):
     C = json.loads((RAIZ / "roteiro" / f"corte-{filme}.json").read_text()); itens = C["itens"]; motor = motor or C["motor"]; saida = Path(saida); saida.parent.mkdir(parents=True, exist_ok=True)
     wav = saida.with_suffix(".wav"); t = 0
     for it in itens: it["ini"] = t; t += it["dur"]
+    usa = [i for i in itens if not i["id"].startswith("U") and not (trecho and (i["ini"] + i["dur"] <= trecho[0] or i["ini"] >= trecho[1]))]
+    falta = sorted({c for i in usa if not (SAIDA / motor / f"{(c := i.get('clipe', i['id']))}.mp4").exists()})
+    if falta and not anim: raise SystemExit(f"faltam clipes em {SAIDA / motor}: {' '.join(falta)}. Gere os clipes ou use --animatico, que monta com os quadros parados.")
     trilha(C, SAIDA / "musica" / C["musica"], t, wav)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{A}", "-r", str(QPS), "-i", "-", "-i", str(wav)]
     if trecho: cmd[-2:] = ["-ss", str(trecho[0]), "-i", str(wav)]
