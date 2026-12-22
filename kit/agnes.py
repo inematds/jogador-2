@@ -33,7 +33,7 @@ def envia(c, n):
     corpo = {"model": "agnes-video-2.5-flash", "prompt": c["movimento"], "mode": "keyframe", "first_frame": quadro(sid), "seconds": seg}
     for t in range(400):
         agora = time.time(); livres = [k for k in CHAVES if LIVRE.get(k, 0) <= agora] or [min(CHAVES, key=lambda x: LIVRE.get(x, 0))]
-        k = livres[(n + t) % len(livres)] if CHAVES[0] not in livres else CHAVES[0]      # a chave com plano primeiro
+        k = livres[(n + t) % len(livres)] if CHAVES[0] not in livres else CHAVES[0]      # a chave principal primeiro
         time.sleep(max(0, LIVRE.get(k, 0) - time.time()))
         st, r = http(API, corpo, {"Authorization": "Bearer " + chave(k)}, timeout=120)
         tid = r.get("task_id") or r.get("id") or (r.get("data") or {}).get("task_id")

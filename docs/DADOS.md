@@ -9,7 +9,7 @@ Fecho: "Neste Natal, seja o Jogador 2 de alguém." Três versões da mesma noite
 |---|---|---|---|---|
 | Jogador Dois | o menino | balada orquestral, voz feminina, coral infantil | Magnific (MiniMax H3, 2K; cena 8 no Seedance 2.6 Pro) | INEMA FTD |
 | Noventa Metros | o pai | violão, voz masculina, coro de soldados | Agnes (agnes-video-2.5-flash, 720p) | INEMA TDS |
-| Oito Bilhões de Luzes | o mundo | orquestra, coral, órgão | Magnific (MiniMax H3, 2K) | INEMA LOOPY |
+| Oito Bilhões de Luzes | o mundo | orquestra, coral, órgão | Magnific (MiniMax H3, 2K; cena 8 no Seedance 2.6 Pro) | INEMA LOOPY |
 
 ## Como foi feito (22/12/2026, começou 07:00)
 1. Roteiro em cenas (roteiro/ROTEIRO.md): 22 cenas filmadas + 7 telas do jogo. 2. Três músicas no Suno (V6.1, pela Kie), letra nossa, ~97 s pedidos.
@@ -19,7 +19,7 @@ Fecho: "Neste Natal, seja o Jogador 2 de alguém." Três versões da mesma noite
 
 ## Custos medidos
 - Suno/Kie: 12 créditos por pedido (2 versões) = 36 no total (1 crédito Kie = US$ 0,005 → US$ 0,06 por música).
-- Agnes: US$ 0. Fila: chave com plano aceita na hora; 16 clipes (~90 s) e entra em cota: 1 pedido a cada 5 min. Tempo de geração 66 a 183 s por clipe (mediana ~120 s).
+- Agnes: US$ 0 por clipe (a API registra uso zero e não informa se a conta tem plano). Fila: os 22 clipes entraram todos pela chave principal; as três de reserva só responderam "fila cheia", e a API não diz o motivo. Depois de 16 clipes (~90 s) entra em cota: 1 pedido a cada 5 min. Tempo de geração 66 a 183 s por clipe (mediana ~120 s).
 - Magnific: filme inteiro (20 cenas) = **17.040 créditos**: 19 cenas no MiniMax H3 2K (110 créditos/s, 104 s = 11.440) + a cena 8 no Seedance 2.6 Pro (5.600), porque o H3 falhou 3 vezes nela, sem cobrar.
   Com os testes: **25.640 créditos**, conferido no saldo da conta.
 - Kling: ficou de fora deste projeto.
