@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Músicas no Suno pela Kie.  uso: musica.py saldo | envia <id> | colhe <id>   (id = kling, agnes, magnific)
+"""Músicas no Suno pela Kie.  uso: musica.py saldo | envia <id> | colhe <id>   (id = menino, pai, mundo)
 Cada envio gasta crédito e devolve variações da mesma música; a resposta crua fica em musica/<id>/cru antes de tudo."""
 import json, sys, time
 from comum import SAIDA, baixar, chave, cru, http, roteiro

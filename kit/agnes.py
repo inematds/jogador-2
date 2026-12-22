@@ -12,6 +12,14 @@ LIVRE = {}                                       # chave -> quando pode pedir de
 CHAVES = ["AGNES_API_KEY", "AGNES_API_KEY_2", "AGNES_API_KEY_3", "AGNES_API_KEY_4"]
 
 
+def tem(nome):
+    try: return bool(chave(nome))
+    except SystemExit: return False
+
+
+CHAVES = [k for k in CHAVES if tem(k)] or CHAVES[:1]     # só as preenchidas: uma chave basta
+
+
 def quadro(sid):
     im = Image.open(SAIDA / "quadros" / f"{sid}.png").convert("RGB").resize((1280, 720), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, "JPEG", quality=95); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
