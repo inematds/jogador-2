@@ -16,6 +16,8 @@ assinatura, e de contas nos geradores de vídeo e de música.
 
 Guia completo, com imagens de cada etapa e a comparação dos geradores: **https://inematds.github.io/jogador-2/guia/**
 
+🎬 Filmes: [Jogador Dois](https://www.youtube.com/watch?v=YgHc6O8Q0Uc) (o menino, INEMA FTD) · [Noventa Metros](https://www.youtube.com/watch?v=xFqBw8KIu0Y) (o pai, INEMA TDS) · [Oito Bilhões de Luzes](https://www.youtube.com/watch?v=hK2gwwbducM) (o mundo, INEMA LOOPY)
+
 - Construir do zero, da pasta vazia ao filme: [PLAYBOOK.md](PLAYBOOK.md)
 - O roteiro do nosso filme: [roteiro/ROTEIRO.md](roteiro/ROTEIRO.md)
 - Todos os números medidos: [docs/DADOS.md](docs/DADOS.md)

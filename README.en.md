@@ -16,6 +16,8 @@ Codex subscription and accounts with the video and music generators.
 
 The full guide includes images for each step and a comparison of the generators. **https://inematds.github.io/jogador-2/guia/en/**
 
+🎬 Films (in Portuguese): [Jogador Dois](https://www.youtube.com/watch?v=YgHc6O8Q0Uc) (the boy, INEMA FTD) · [Noventa Metros](https://www.youtube.com/watch?v=xFqBw8KIu0Y) (the father, INEMA TDS) · [Oito Bilhões de Luzes](https://www.youtube.com/watch?v=hK2gwwbducM) (the world, INEMA LOOPY)
+
 - Build from scratch, from an empty folder to a finished film: [PLAYBOOK.en.md](PLAYBOOK.en.md)
 - The script for our film: [roteiro/ROTEIRO.md](roteiro/ROTEIRO.md) (in Portuguese)
 - All the measurements: [docs/DADOS.md](docs/DADOS.md) (in Portuguese)
