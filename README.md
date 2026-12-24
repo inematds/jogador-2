@@ -79,6 +79,28 @@ H3 falhou três vezes nela, sem cobrar.
 - Não transcreve a música: o tempo dos versos vem de um transcritor à parte.
 - Não decide direitos de uso. Leia os termos dos geradores antes de publicar ou vender o seu filme.
 
+## O que vem no kit
+
+Este kit serve para você dirigir o seu filme de Natal com IA, da história à montagem, com pedidos, telas e programas prontos para trocar a nossa história pela sua. Para isso, você recebe:
+
+**As peças que fazem o filme**
+
+- **[Roteiro e pedidos das cenas](roteiro/)**: traz a história, os personagens e 22 cenas, com os pedidos de movimento e quase todos os de imagem.
+- **[Desenhista de quadros](kit/imagem.py)**: pede ao Codex as fichas dos personagens e os quadros das cenas, um a um ou em lista, e pula o que já existe.
+- **[Letras e pedido de música](kit/musica.py)**: envia letra, estilo e voz ao Suno, pela Kie, e baixa as versões. Vêm três letras prontas; cada envio gasta crédito.
+- **[Clipes no Agnes](kit/agnes.py)**: envia o quadro e o movimento de cada cena, espera a vez na fila e baixa os clipes prontos.
+- **[Clipes no Magnific](kit/magnific.py)**: envia os quadros pelo Claude Code, pede cada clipe e baixa o resultado. Gasta créditos e não repete falha sozinho.
+- **[Telas do jogo](kit/telas.py)**: desenha as sete telas do jogo em código, com o texto exato, sem pedir imagem à IA.
+- **[Montagem do filme](kit/monta.py)**: junta clipes, telas, música e sons do jogo num filme deitado. Também faz um ensaio com quadros parados.
+- **[Versão vertical](kit/curto.py)**: monta um vídeo em pé para celular, com corte próprio, telas redesenhadas e a letra da música na tela.
+
+**O que vem junto**
+
+- **[Manual passo a passo](PLAYBOOK.md)**: mostra 15 passos, da pasta vazia ao filme, com pedidos para copiar, conferências e o que fazer quando dá errado.
+- **[Ajuda para cortar pela música](kit/letra.py)**: mostra o volume da faixa e o segundo de cada verso. O tempo das palavras vem de um transcritor à parte.
+- **[Conferência de clipes e filme](kit/confere.sh)**: mostra duração, tamanho, volume e trechos de tela preta. Outros dois programas juntam quadros numa imagem só.
+- **[Comparação e números medidos](docs/DADOS.md)**: reúne custos e testes de 22/12/2026 e traz o programa que põe dois clipes da mesma cena lado a lado.
+
 ---
 
 ## Instalação técnica

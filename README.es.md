@@ -79,6 +79,28 @@ H3 falló tres veces con esa escena, sin cobrar.
 - No transcribe la música: los tiempos de los versos se obtienen con un transcriptor aparte.
 - No determina los derechos de uso. Lee los términos de los generadores antes de publicar o vender tu película.
 
+## Qué incluye el kit
+
+Este kit te ayuda a dirigir tu propia película navideña con IA, de la historia al montaje, con instrucciones, pantallas y programas listos para que reemplaces nuestra historia por la tuya. Para eso, recibes lo siguiente:
+
+**Las piezas que hacen la película**
+
+- **[Guion e instrucciones de las escenas](roteiro/)**: incluye la historia, los personajes y 22 escenas, con las instrucciones para animarlas y casi todas las necesarias para dibujar sus cuadros.
+- **[Dibujo de cuadros](kit/imagem.py)**: le pide a Codex las fichas de los personajes y los cuadros de las escenas, uno por uno o en una lista, y se salta los que ya existen.
+- **[Letras e instrucciones para la música](kit/musica.py)**: envía la letra, el estilo y la voz a Suno a través de Kie y descarga las versiones. Incluye tres letras listas para usar. Cada envío consume crédito.
+- **[Clips con Agnes](kit/agnes.py)**: envía el cuadro y la instrucción para animarlo de cada escena, espera su turno en la fila y descarga los clips terminados.
+- **[Clips con Magnific](kit/magnific.py)**: envía los cuadros a través de Claude Code, solicita cada clip y descarga el resultado. Consume créditos y, si falla, no vuelve a intentarlo automáticamente.
+- **[Pantallas del juego](kit/telas.py)**: dibuja las siete pantallas del juego con código y con el texto exacto, sin pedirle imágenes a la IA.
+- **[Montaje de la película](kit/monta.py)**: une los clips, las pantallas, la música y los sonidos del juego en una película en formato horizontal. También arma una versión de prueba con cuadros fijos.
+- **[Versión vertical](kit/curto.py)**: monta un video vertical para celular, con su propia edición, pantallas rediseñadas y la letra de la canción en pantalla.
+
+**Qué más incluye**
+
+- **[Manual paso a paso](PLAYBOOK.es.md)**: te guía en 15 pasos desde una carpeta vacía hasta la película, con instrucciones para copiar, revisiones y consejos para cuando algo falla.
+- **[Ayuda para editar al ritmo de la música](kit/letra.py)**: muestra el volumen de la pista y en qué segundo empieza cada verso. Un transcriptor aparte indica cuándo suena cada palabra.
+- **[Revisión de los clips y la película](kit/confere.sh)**: muestra la duración, el tamaño, el volumen y los tramos con pantalla negra. Otros dos programas reúnen varios cuadros en una sola imagen.
+- **[Comparación y mediciones (en portugués)](docs/DADOS.md)**: reúne los costos y los resultados de las pruebas del 22/12/2026 e incluye el programa que pone dos clips de la misma escena lado a lado.
+
 ---
 
 ## Instalación técnica

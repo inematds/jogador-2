@@ -78,6 +78,28 @@ In Magnific, MiniMax H3 generated 19 scenes (11,440 credits). Seedance 2.6 Pro g
 - It doesn’t transcribe the song. A separate transcription tool provides the timing for the lyrics.
 - It doesn’t determine usage rights. Read the generators’ terms before publishing or selling your film.
 
+## What’s in the kit
+
+This kit helps you direct your own Christmas film with AI, from story to final edit, with ready-to-use prompts, game screens, and scripts so you can tell your own story. Here’s what you get:
+
+**What goes into the film**
+
+- **[Script and scene prompts](roteiro/)**: includes the story, the characters, and 22 scenes, with all the motion prompts and nearly all the image prompts.
+- **[Still frame generator](kit/imagem.py)**: asks Codex to draw character sheets and still frames for scenes, one at a time or from a list, and skips any that already exist.
+- **[Song lyrics and music prompt](kit/musica.py)**: sends the lyrics, style, and vocal directions to Suno through Kie and downloads the versions it generates. the kit includes three sets of lyrics, and each submission uses credits.
+- **[Clips made with Agnes](kit/agnes.py)**: submits each scene’s still frame and motion prompt, waits in the queue, and downloads the finished clips.
+- **[Clips made with Magnific](kit/magnific.py)**: uses Claude Code to submit the still frames, request each clip, and download the results. generating clips uses credits, and failed requests need to be retried manually.
+- **[Game screens](kit/telas.py)**: renders all seven game screens in code with the exact on-screen text, without using AI to generate images.
+- **[Film edit](kit/monta.py)**: combines clips, game screens, music, and game sounds into a widescreen film and can also make a rough cut using still frames.
+- **[Vertical cut](kit/curto.py)**: makes a vertical video for phones with its own edit, redesigned game screens, and on-screen lyrics.
+
+**What else comes with the kit**
+
+- **[Step-by-step guide](PLAYBOOK.en.md)**: walks you through 15 steps from an empty folder to a finished film, with prompts to copy, checks along the way, and fixes for common problems.
+- **[Tools for cutting to the music](kit/letra.py)**: shows the track’s audio levels and when each line of the song starts, with word-level timing from a separate transcription tool.
+- **[Clip and film checks](kit/confere.sh)**: reports runtime, file size, audio levels, and sections with a black screen. two other scripts combine still frames into a single image.
+- **[Comparison and test results (in Portuguese)](docs/DADOS.md)**: collects costs and test results from December 22, 2026, and includes the script that puts two clips of the same scene side by side.
+
 ---
 
 ## Technical Setup
