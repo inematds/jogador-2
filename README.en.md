@@ -78,6 +78,14 @@ In Magnific, MiniMax H3 generated 19 scenes (11,440 credits). Seedance 2.6 Pro g
 - It doesn’t transcribe the song. A separate transcription tool provides the timing for the lyrics.
 - It doesn’t determine usage rights. Read the generators’ terms before publishing or selling your film.
 
+## How much it costs
+
+The guide and the kit are free. You need a Codex subscription and Kie credits for music: about US$0.06 per prompt on December 22, 2026. The clips cost US$0 on Agnes on that date. On Magnific, they use credits and require Claude Code.
+
+- **🧠 AI:** Writes the script and the lyrics and draws the characters and frames. On Magnific, Claude Code also sends the requests. All of it counts against your plan's limit.
+- **⚙️ Software, no AI:** Draws the game screens, creates the sounds, cuts to the music, and puts the film together. It runs on your computer and uses no AI.
+- **🔌 External service:** Kie, for music: uses credits. Agnes, for clips: US$0 per clip on December 22, 2026, with a request limit. Magnific, optional: uses credits per clip.
+
 ## What’s in the kit
 
 This kit helps you direct your own Christmas film with AI, from story to final edit, with ready-to-use prompts, game screens, and scripts so you can tell your own story. Here’s what you get:

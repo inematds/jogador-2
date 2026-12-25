@@ -79,6 +79,14 @@ H3 falló tres veces con esa escena, sin cobrar.
 - No transcribe la música: los tiempos de los versos se obtienen con un transcriptor aparte.
 - No determina los derechos de uso. Lee los términos de los generadores antes de publicar o vender tu película.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Necesitas la suscripción a Codex y créditos en Kie para la música: unos US$ 0,06 por instrucción el 22/12/2026. Los clips salieron a US$ 0 en Agnes en esa fecha. En Magnific, gastan créditos y requieren Claude Code.
+
+- **🧠 IA:** Escribe el guion y las letras, y dibuja personajes y cuadros. En Magnific, Claude Code también envía las instrucciones. Todo gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** Dibuja las pantallas del juego, crea los sonidos, corta siguiendo la música y monta la película. Se ejecuta en tu computadora, sin gastar IA.
+- **🔌 Servicio externo:** Kie, para la música: gasta créditos. Agnes, para los clips: US$ 0 por clip el 22/12/2026, con límite de instrucciones. Magnific, opcional: gasta créditos por clip.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a dirigir tu propia película navideña con IA, de la historia al montaje, con instrucciones, pantallas y programas listos para que reemplaces nuestra historia por la tuya. Para eso, recibes lo siguiente:
